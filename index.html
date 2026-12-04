@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BATIEGE Dayanıklı Tüketim Malları • IBAN & Ödeme Bilgileri</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter & JetBrains Mono -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace'],
+                    },
+                    colors: {
+                        batiBlue: '#2563eb',
+                        batiBlueLight: '#60a5fa',
+                        egeSilver: '#94a3b8',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Derin koyu lacivert/antrasit arka plan ve tabelaya uygun metalik/mavi ışıltı */
+        body {
+            background-color: #070b14;
+            background-image: 
+                radial-gradient(circle at 20% 15%, rgba(37, 99, 235, 0.18) 0%, transparent 45%),
+                radial-gradient(circle at 80% 85%, rgba(148, 163, 184, 0.10) 0%, transparent 45%),
+                linear-gradient(rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
+            background-size: 100% 100%, 100% 100%, 28px 28px, 28px 28px;
+            color: #f8fafc;
+            min-height: 100vh;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        /* Glassmorphism Kart Stili */
+        .glass-card {
+            background: rgba(13, 20, 36, 0.78);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(148, 163, 184, 0.16);
+            box-shadow: 
+                0 25px 50px -12px rgba(0, 0, 0, 0.65),
+                0 0 0 1px rgba(37, 99, 235, 0.12) inset;
+        }
+
+        /* Kart Üst Enerji Çizgisi (Kraliyet Mavisi -> Açık Mavi -> Metalik Gümüş) */
+        .top-energy-line {
+            height: 3.5px;
+            background: linear-gradient(90deg, #1d4ed8 0%, #3b82f6 40%, #93c5fd 70%, #cbd5e1 100%);
+            box-shadow: 0 2px 14px rgba(37, 99, 235, 0.65);
+        }
+
+        /* Tıklanabilir Kopyalama Kutuları */
+        .copy-box {
+            background: rgba(15, 23, 42, 0.68);
+            border: 1px solid rgba(148, 163, 184, 0.14);
+            transition: all 0.22s cubic-bezier(0.16, 1, 0.3, 1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .copy-box:hover {
+            background: rgba(30, 41, 59, 0.85);
+            border-color: rgba(59, 130, 246, 0.45);
+            transform: translateY(-1px);
+            box-shadow: 0 6px 20px -6px rgba(37, 99, 235, 0.25);
+        }
+
+        .copy-box:active {
+            transform: scale(0.985);
+        }
+
+        .copy-box.copied-state {
+            border-color: rgba(16, 185, 129, 0.65) !important;
+            background: rgba(6, 78, 59, 0.24) !important;
+        }
+
+        /* Zarif Ayırıcı Çizgiler */
+        .divider-line {
+            height: 1px;
+            background: linear-gradient(90deg, transparent 0%, rgba(148, 163, 184, 0.18) 50%, transparent 100%);
+        }
+
+        /* Alt Toast Bildirimi Animasyonu */
+        #toast {
+            transition: all 0.32s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+    </style>
+</head>
+<body class="flex flex-col items-center justify-between px-3.5 py-6 sm:px-6 sm:py-10 selection:bg-blue-600 selection:text-white">
+
+    <!-- Ana Konteyner -->
+    <main class="w-full max-w-md mx-auto flex-1 flex flex-col justify-center">
+        
+        <!-- Üst Logo Alanı (Tabelaya Sadık Özel SVG Logo) -->
+        <header class="flex flex-col items-center mb-5 sm:mb-6">
+            <div class="w-full max-w-[330px] sm:max-w-[360px] px-2">
+                <!-- Tabeladaki Çift Ok Amblemi + BATI (Kraliyet Mavisi, Çizgisiz Sivri A) + EGE (Metalik Gri) -->
+                <svg viewBox="0 0 540 115" class="w-full h-auto drop-shadow-[0_6px_18px_rgba(37,99,235,0.28)]" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="BATIEGE Logo">
+                    <defs>
+                        <!-- Kraliyet Mavisi Gradyan (BATI ve Üst Ok) -->
+                        <linearGradient id="batiBlueGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                            <stop offset="0%" stop-color="#3b82f6"/>
+                            <stop offset="50%" stop-color="#2563eb"/>
+                            <stop offset="100%" stop-color="#1d4ed8"/>
+                        </linearGradient>
+                        <!-- Fırçalanmış Metalik Gümüş/Antrasit Gradyan (EGE ve Alt Ok) -->
+                        <linearGradient id="egeMetalGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+                            <stop offset="0%" stop-color="#e2e8f0"/>
+                            <stop offset="45%" stop-color="#94a3b8"/>
+                            <stop offset="100%" stop-color="#475569"/>
+                        </linearGradient>
+                    </defs>
+
+                    <!-- Sol Amblem: İç İçe Geçen Çift Yukarı-Sağa Diyagonal Ok -->
+                    <g transform="translate(8, 8)">
+                        <!-- Üst-Arka Mavi Ok -->
+                        <path d="M 18 46 L 68 12 L 58 68 L 45 64 L 51 35 L 25 53 Z" fill="url(#batiBlueGrad)"/>
+                        <!-- Ön-Alt Metalik Gümüş Ok (Mavi okun üzerine binen form) -->
+                        <path d="M 4 74 L 54 40 L 44 96 L 31 92 L 37 63 L 11 81 Z" fill="url(#egeMetalGrad)" stroke="#070b14" stroke-width="2" stroke-linejoin="round"/>
+                    </g>
+
+                    <!-- 'BATI' Tipografisi (Kraliyet Mavisi, Çizgisiz Sivri Chevron A) -->
+                    <g fill="url(#batiBlueGrad)">
+                        <!-- B -->
+                        <path d="M 98 28 H 134 C 145 28 151 33 151 42 C 151 48 147 52 141 54 C 149 56 153 61 153 69 C 153 79 146 85 134 85 H 98 V 28 Z M 112 39 V 50 H 131 C 136 50 138 48 138 44.5 C 138 41 136 39 131 39 H 112 Z M 112 60 V 74 H 132 C 137 74 140 71.5 140 67 C 140 62.5 137 60 132 60 H 112 Z"/>
+                        <!-- A (Tabeladaki gibi yatay çizgisiz sivri ters-V formu) -->
+                        <path d="M 186 27 L 216 85 H 201 L 186 54 L 171 85 H 156 L 186 27 Z"/>
+                        <!-- T -->
+                        <path d="M 218 28 H 268 V 40 H 250 V 85 H 236 V 40 H 218 V 28 Z"/>
+                        <!-- I -->
+                        <rect x="277" y="28" width="14" height="57" rx="1"/>
+                    </g>
+
+                    <!-- 'EGE' Tipografisi (Metalik Gümüş/Gri Gradyan) -->
+                    <g fill="url(#egeMetalGrad)">
+                        <!-- E -->
+                        <path d="M 307 28 H 355 V 40 H 321 V 50 H 350 V 61 H 321 V 73 H 356 V 85 H 307 V 28 Z"/>
+                        <!-- G -->
+                        <path d="M 398 27 C 414 27 424 34 427 45 H 412 C 410 40 405 38 398 38 C 386 38 379 46 379 56.5 C 379 67 386 75 398 75 C 408 75 414 70 415 63 H 398 V 52 H 428 V 85 H 417 L 416 78 C 411 83 404 86 396 86 C 377 86 364 73 364 56.5 C 364 40 377 27 398 27 Z"/>
+                        <!-- E -->
+                        <path d="M 441 28 H 489 V 40 H 455 V 50 H 484 V 61 H 455 V 73 H 490 V 85 H 441 V 28 Z"/>
+                    </g>
+                </svg>
+            </div>
+
+            <!-- Tabeladaki İletişim Bilgisi Rozeti -->
+            <div class="mt-1.5 inline-flex items-center gap-2.5 px-3.5 py-1 rounded-full bg-slate-900/80 border border-slate-700/60 text-[11px] sm:text-xs text-slate-300 tracking-wide shadow-sm">
+                <a href="tel:02327812199" class="hover:text-blue-400 transition-colors font-medium flex items-center gap-1">
+                    <svg class="w-3 h-3 text-blue-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/>
+                    </svg>
+                    781 21 99
+                </a>
+                <span class="text-slate-600">•</span>
+                <a href="https://www.batiegeltd.com" target="_blank" rel="noopener noreferrer" class="hover:text-blue-400 transition-colors font-medium">
+                    www.batiegeltd.com
+                </a>
+            </div>
+        </header>
+
+        <!-- Ana Glassmorphism Ödeme Kartı -->
+        <section class="glass-card rounded-2xl overflow-hidden">
+            <!-- Üst Enerji Çizgisi -->
+            <div class="top-energy-line w-full"></div>
+
+            <div class="p-4 sm:p-6">
+                <!-- Kart Başlığı -->
+                <div class="flex items-center justify-between mb-4">
+                    <div>
+                        <h1 class="text-sm sm:text-base font-bold tracking-wider text-white flex items-center gap-2">
+                            <span class="w-2 h-2 rounded-full bg-blue-500 shadow-[0_0_8px_#3b82f6]"></span>
+                            BATIEGE • ÖDEME BİLGİLERİ
+                        </h1>
+                        <p class="text-xs text-slate-400 mt-0.5">Tek dokunuşla kopyalayın</p>
+                    </div>
+                    <div class="px-2.5 py-1 rounded-lg bg-blue-500/10 border border-blue-500/25 text-[11px] font-semibold text-blue-400">
+                        7 Banka
+                    </div>
+                </div>
+
+                <!-- Alıcı Ünvanı Kopyalama Kutusu -->
+                <div 
+                    onclick="copyText('BATIEGE DAYANIKLI TÜKETİM MALLARI', 'Alıcı ünvanı', this)"
+                    role="button"
+                    tabindex="0"
+                    onkeydown="if(event.key==='Enter'||event.key===' ') copyText('BATIEGE DAYANIKLI TÜKETİM MALLARI', 'Alıcı ünvanı', this)"
+                    class="copy-box rounded-xl p-3.5 cursor-pointer select-none group mb-4 border-blue-500/30 bg-blue-950/20"
+                >
+                    <div class="flex items-center justify-between gap-2 mb-1">
+                        <span class="text-[10px] sm:text-[11px] font-bold uppercase tracking-widest text-blue-400">
+                            ALICI ADI SOYADI / ÜNVAN
+                        </span>
+                        <span class="copy-badge inline-flex items-center gap-1 text-[11px] font-medium text-slate-400 group-hover:text-blue-300 transition-colors">
+                            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"/>
+                            </svg>
+                            <span>Kopyala</span>
+                        </span>
+                    </div>
+                    <p class="text-xs sm:text-sm font-bold text-slate-100 tracking-wide leading-snug">
+                        BATIEGE DAYANIKLI TÜKETİM MALLARI
+                    </p>
+                </div>
+
+                <div class="divider-line my-3.5"></div>
+
+                <!-- Banka Hesapları / IBAN Listesi -->
+                <div id="bank-list" class="space-y-2.5">
+                    <!-- JS ile dinamik olarak 7 banka kutusu render edilecek -->
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Alt Bilgi (Footer) -->
+    <footer class="w-full max-w-md mx-auto mt-6 pt-3 border-t border-slate-800/70 flex flex-col sm:flex-row items-center justify-between gap-1.5 text-[11px] text-slate-500 px-1">
+        <span class="flex items-center gap-1.5">
+            <svg class="w-3.5 h-3.5 text-blue-500/80" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/>
+            </svg>
+            Güvenli Ödeme • BATIEGE
+        </span>
+        <span class="text-slate-400/90 font-medium">
+            Tasarım: MT Digital 05336940251
+        </span>
+    </footer>
+
+    <!-- Yüzen Toast Bildirimi -->
+    <div id="toast" class="fixed bottom-5 left-1/2 -translate-x-1/2 translate-y-20 opacity-0 pointer-events-none z-50">
+        <div class="flex items-center gap-2 px-4 py-2.5 rounded-full bg-slate-900/95 border border-emerald-500/50 text-white text-xs sm:text-sm font-semibold shadow-[0_10px_30px_rgba(0,0,0,0.7)] backdrop-blur-md whitespace-nowrap">
+            <span class="w-5 h-5 rounded-full bg-emerald-500/20 text-emerald-400 flex items-center justify-center text-xs">✓</span>
+            <span id="toast-message">Kopyalandı ✓</span>
+        </div>
+    </div>
+
+    <script>
+        // Tüm 7 banka hesabı verileri (görseldeki sırayla ve birebir numaralarla)
+        const accounts = [
+            {
+                bank: "AKBANK",
+                ibanFormatted: "TR23 0004 6000 0988 8000 2325 61",
+                accent: "#ef4444"
+            },
+            {
+                bank: "FİNANSBANK",
+                ibanFormatted: "TR20 0011 1000 0000 0044 8461 58",
+                accent: "#38bdf8"
+            },
+            {
+                bank: "İŞ BANKASI",
+                ibanFormatted: "TR06 0006 4000 0013 3660 0666 55",
+                accent: "#3b82f6"
+            },
+            {
+                bank: "VAKIFBANK",
+                ibanFormatted: "TR47 0001 5001 5800 7308 6984 48",
+                accent: "#f59e0b"
+            },
+            {
+                bank: "YAPI KREDİ",
+                ibanFormatted: "TR36 0006 7010 0000 0093 9805 19",
+                accent: "#60a5fa"
+            },
+            {
+                bank: "TEB",
+                ibanFormatted: "TR90 0003 2000 0000 0082 9292 27",
+                accent: "#10b981"
+            },
+            {
+                bank: "GARANTİ",
+                ibanFormatted: "TR44 0006 2000 0800 0006 2925 01",
+                accent: "#22c55e"
+            }
+        ];
+
+        // Banka kartlarını oluştur
+        function renderAccounts() {
+            const listContainer = document.getElementById('bank-list');
+            listContainer.innerHTML = accounts.map((acc, index) => {
+                // Mobil bankacılığa sorunsuz yapıştırmak için boşluksuz IBAN değeri
+                const cleanIban = acc.ibanFormatted.replace(/\s+/g, '');
+                const isLast = index === accounts.length - 1;
+
+                return `
+                    <div>
+                        <div 
+                            onclick="copyText('${cleanIban}', '${acc.bank} IBAN', this)"
+                            role="button"
+                            tabindex="0"
+                            onkeydown="if(event.key==='Enter'||event.key===' ') copyText('${cleanIban}', '${acc.bank} IBAN', this)"
+                            class="copy-box rounded-xl p-3 sm:p-3.5 cursor-pointer select-none group"
+                        >
+                            <div class="flex items-center justify-between gap-2 mb-1">
+                                <div class="flex items-center gap-2">
+                                    <span class="w-1.5 h-1.5 rounded-full" style="background-color: ${acc.accent}; box-shadow: 0 0 6px ${acc.accent};"></span>
+                                    <span class="text-[11px] font-extrabold uppercase tracking-wider text-slate-300 group-hover:text-white transition-colors">
+                                        ${acc.bank} • IBAN
+                                    </span>
+                                </div>
+                                <span class="copy-badge inline-flex items-center gap-1 text-[11px] font-medium text-slate-400 group-hover:text-blue-400 transition-colors">
+                                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"/>
+                                    </svg>
+                                    <span>Kopyala</span>
+                                </span>
+                            </div>
+                            <div class="font-mono text-[13px] sm:text-sm font-semibold text-slate-100 tracking-tight sm:tracking-normal break-all">
+                                ${acc.ibanFormatted}
+                            </div>
+                        </div>
+                        ${!isLast ? '<div class="divider-line my-2.5"></div>' : ''}
+                    </div>
+                `;
+            }).join('');
+        }
+
+        let toastTimer = null;
+
+        // Evrensel Kopyalama Fonksiyonu (Clipboard API + Fallback execCommand)
+        function copyText(textToCopy, label, element) {
+            const onSuccess = () => {
+                // Kart içi rozet geri bildirimi
+                document.querySelectorAll('.copy-box').forEach(box => {
+                    box.classList.remove('copied-state');
+                    const badge = box.querySelector('.copy-badge');
+                    if (badge) {
+                        badge.innerHTML = `
+                            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"/>
+                            </svg>
+                            <span>Kopyala</span>
+                        `;
+                        badge.classList.remove('text-emerald-400', 'font-bold');
+                    }
+                });
+
+                if (element) {
+                    element.classList.add('copied-state');
+                    const badge = element.querySelector('.copy-badge');
+                    if (badge) {
+                        badge.innerHTML = `<span>Kopyalandı ✓</span>`;
+                        badge.classList.add('text-emerald-400', 'font-bold');
+                    }
+
+                    setTimeout(() => {
+                        element.classList.remove('copied-state');
+                        if (badge) {
+                            badge.innerHTML = `
+                                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"/>
+                                </svg>
+                                <span>Kopyala</span>
+                            `;
+                            badge.classList.remove('text-emerald-400', 'font-bold');
+                        }
+                    }, 2200);
+                }
+
+                showToast(`${label} kopyalandı ✓`);
+            };
+
+            // Önce modern Clipboard API dene, kısıtlı ortamda (iframe vb.) execCommand fallback kullan
+            if (navigator.clipboard && window.isSecureContext) {
+                navigator.clipboard.writeText(textToCopy)
+                    .then(onSuccess)
+                    .catch(() => fallbackCopy(textToCopy, onSuccess));
+            } else {
+                fallbackCopy(textToCopy, onSuccess);
+            }
+        }
+
+        function fallbackCopy(text, callback) {
+            try {
+                const textArea = document.createElement("textarea");
+                textArea.value = text;
+                textArea.style.position = "fixed";
+                textArea.style.left = "-9999px";
+                textArea.style.top = "0";
+                document.body.appendChild(textArea);
+                textArea.focus();
+                textArea.select();
+                const successful = document.execCommand('copy');
+                document.body.removeChild(textArea);
+                if (successful && callback) callback();
+            } catch (err) {
+                console.error("Kopyalama hatası:", err);
+            }
+        }
+
+        function showToast(message) {
+            const toast = document.getElementById('toast');
+            const toastMsg = document.getElementById('toast-message');
+            toastMsg.textContent = message;
+
+            toast.classList.remove('translate-y-20', 'opacity-0');
+            toast.classList.add('translate-y-0', 'opacity-100');
+
+            if (toastTimer) clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => {
+                toast.classList.remove('translate-y-0', 'opacity-100');
+                toast.classList.add('translate-y-20', 'opacity-0');
+            }, 2200);
+        }
+
+        // Sayfa yüklendiğinde hesapları listele
+        document.addEventListener('DOMContentLoaded', renderAccounts);
+    </script>
+</body>
+</html>
