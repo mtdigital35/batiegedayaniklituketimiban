@@ -98,44 +98,38 @@
             transition: all 0.32s cubic-bezier(0.16, 1, 0.3, 1);
         }
     </style>
-<style id="mt-digital-mobile-ad-style">
-.mt-digital-ad-mobile {
-    display: none;
-    align-items: center;
-    justify-content: center;
-    flex-wrap: wrap;
-    gap: 4px 8px;
-    box-sizing: border-box;
-    width: 100%;
-    max-width: 100%;
-    margin: 0 auto 1rem;
-    padding: 0.5rem 0.7rem;
-    border: 1px solid rgba(148, 163, 184, 0.3);
-    border-radius: 999px;
-    background: rgba(255, 255, 255, 0.035);
-    color: inherit;
-    font: 600 11px/1.35 system-ui, sans-serif;
-    text-align: center;
-    overflow-wrap: anywhere;
-}
-.mt-digital-ad-mobile-label {
-    font-weight: 800;
-    letter-spacing: 0.055em;
-}
-.mt-digital-ad-mobile a {
-    color: inherit;
-    font-weight: 800;
-    white-space: nowrap;
-    text-decoration: underline;
-    text-underline-offset: 2px;
-}
+
+<style id="mt-digital-mobile-compact-style">
 @media (max-width: 639px) {
-    .mt-digital-ad-mobile { display: flex; }
-    .mt-ad-original { display: none !important; }
+    body { padding: 8px !important; }
+    header { margin-bottom: 0.5rem !important; }
+    button[data-copy] {
+        padding-top: 0.625rem !important;
+        padding-bottom: 0.625rem !important;
+    }
+    .copy-box { padding-top: 0.5rem !important; padding-bottom: 0.5rem !important; }
+    footer, .mt-signature-row {
+        margin-top: 0.5rem !important;
+        padding-top: 0.4rem !important;
+        padding-bottom: 0.4rem !important;
+    }
+    [class~="space-y-3.5"] > :not([hidden]) ~ :not([hidden]) {
+        margin-top: 0.5rem !important;
+    }
+    [class~="gap-2.5"] { gap: 0.5rem !important; }
+    body.compact-mobile .copy-box { padding-top: 4px !important; padding-bottom: 4px !important; }
+    body.compact-mobile [class~="space-y-2.5"] > :not([hidden]) ~ :not([hidden]) { margin-top: 0.25rem !important; }
+    body.compact-mobile [class~="mb-4"] { margin-bottom: 0.375rem !important; }
+    body.compact-mobile .divider-line { margin-top: 0.25rem !important; margin-bottom: 0.25rem !important; }
+    body.compact-mobile main[class~="p-4"], body.compact-mobile section[class~="p-4"] { padding: 0.75rem !important; }
+    .border-t[class~="mt-5"], .border-t[class~="mt-6"] {
+        margin-top: 0.5rem !important;
+        padding-top: 0.4rem !important;
+    }
 }
 </style>
 </head>
-<body class="flex flex-col items-center justify-between px-3.5 py-6 sm:px-6 sm:py-10 selection:bg-blue-600 selection:text-white">
+<body class="flex flex-col items-center justify-between px-3.5 py-6 sm:px-6 sm:py-10 selection:bg-blue-600 selection:text-white compact-mobile">
 
     <!-- Ana Konteyner -->
     <main class="w-full max-w-md mx-auto flex-1 flex flex-col justify-center">
@@ -206,10 +200,7 @@
                 </a>
             </div>
         </header>
-<div class="mt-digital-ad-mobile" role="note" aria-label="MT Digital tasarım ve iletişim bilgisi">
-    <span class="mt-digital-ad-mobile-label">TASARIM: MT DIGITAL</span>
-    <a href="tel:+905336940251" aria-label="MT Digital'i 0533 694 02 51 numarasından ara">0533 694 02 51</a>
-</div>
+
 
         <!-- Ana Glassmorphism Ödeme Kartı -->
         <section class="glass-card rounded-2xl overflow-hidden">
@@ -267,14 +258,9 @@
     </main>
 
     <!-- Alt Bilgi (Footer) -->
-    <footer class="w-full max-w-md mx-auto mt-6 pt-3 border-t border-slate-800/70 flex flex-col sm:flex-row items-center justify-between gap-1.5 text-[11px] text-slate-500 px-1">
-        <span class="flex items-center gap-1.5">
-            <svg class="w-3.5 h-3.5 text-blue-500/80" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/>
-            </svg>
-            Güvenli Ödeme • BATIEGE
-        </span>
-        <span class="text-slate-400/90 font-medium mt-ad-original">
+    <footer class="w-full max-w-md mx-auto mt-6 pt-3 border-t border-slate-800/70 flex flex-col sm:flex-row items-center justify-between gap-1.5 text-[11px] text-slate-500 px-1 mt-signature-row">
+
+        <span class="text-slate-400/90 font-medium">
             Tasarım: MT Digital 05336940251
         </span>
     </footer>
